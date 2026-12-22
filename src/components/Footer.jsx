@@ -84,14 +84,14 @@ export default function Footer() {
               <li className="flex items-start gap-3 text-sm text-gray-400">
                 <Phone size={16} className="mt-0.5" />
                 <div>
-                  <p className="text-sm">+1 (555) 123-4567</p>
+                  <p className="text-sm">+977 9818391178</p>
                 </div>
               </li>
               <li className="flex items-start gap-3 text-sm text-gray-400">
                 <MapPin size={16} className="mt-0.5" />
                 <div>
-                  <p className="text-sm">123 Tech Avenue, Suite 400<br />
-                  Innovation City, IC 12345</p>
+                  <p className="text-sm">Ghattekhulo-30,Dillibazar<br />
+                  Kathmandu City, Nepal </p>
                 </div>
               </li>
               <li className="flex items-start gap-3 text-sm text-gray-400">

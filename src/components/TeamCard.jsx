@@ -1,13 +1,14 @@
 import { ExternalLink, Mail } from 'lucide-react';
 
-export default function TeamCard({ name, designation, bio, image, social }) {
+export default function TeamCard({ name, designation, bio, image, imagePosition = 'center', social }) {
   return (
     <article className="card">
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-64 overflow-hidden">
         <img
           src={image}
           alt={name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          style={{ objectPosition: imagePosition }}
           loading="lazy"
         />
       </div>

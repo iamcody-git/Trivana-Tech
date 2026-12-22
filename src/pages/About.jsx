@@ -105,12 +105,9 @@ export default function About() {
               <h2 className="section-title">Our Team</h2>
               <p className="section-subtitle">
                 Meet the professionals powering Trivana Tech.
-                <span className="block mt-2 text-sm text-gray-500 font-medium">
-                  Placeholder profiles until actual team details are provided.
-                </span>
               </p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {team.map((member) => (
                 <TeamCard key={member.id} {...member} />
               ))}
