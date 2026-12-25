@@ -21,13 +21,13 @@ const contactInfo = [
   {
     icon: Phone,
     title: 'Phone',
-    value: '+1 (555) 123-4567',
-    href: 'tel:+15551234567',
+    value: '+977 9818391178',
+    href: 'tel:+01965869',
   },
   {
     icon: MapPin,
     title: 'Office Address',
-    value: '123 Tech Avenue, Suite 400, Innovation City, IC 12345',
+    value: 'Ghhatekulo-30, Dillibazar, Kathmandu city, Nepal',
   },
   {
     icon: Clock,
@@ -191,7 +191,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none transition-all"
-                      placeholder="John Doe"
+                      placeholder="Sahil Aalam"
                     />
                     {renderError('name')}
                   </div>
@@ -205,7 +205,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none transition-all"
-                      placeholder="john@example.com"
+                      placeholder="shailceo@mail.com"
                     />
                     {renderError('email')}
                   </div>
@@ -219,7 +219,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none transition-all"
-                      placeholder="+1 (555) 123-4567"
+                      placeholder="+977 980000000"
                     />
                     {renderError('phone')}
                   </div>

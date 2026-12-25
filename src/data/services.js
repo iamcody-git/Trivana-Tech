@@ -17,7 +17,7 @@ export const services = [
   {
     id: 'website-development',
     title: 'Website Design and Development',
-    image: 'https://images.unsplash.com/photo-1460925895917-afc6e2e4bd3a?q=80&w=1000&auto=format&fit=crop',
+    image: 'src\assets\web dev.jpg',
     description:
       'Modern, responsive websites tailored to your business needs. We build custom websites, e-commerce platforms, and provide ongoing maintenance and performance optimization.',
     features: [

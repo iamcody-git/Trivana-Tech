@@ -28,7 +28,7 @@ export default function About() {
               <div className="relative">
                 <div className="absolute inset-0 bg-sky/10 rounded-2xl" />
                 <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297a?q=80&w=1000&auto=format&fit=crop"
+                  src='src\assets\team collob.jpg'
                   alt="Team collaboration"
                   className="relative rounded-2xl shadow-xl border-4 border-white"
                   loading="lazy"
@@ -125,14 +125,6 @@ export default function About() {
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
-              <div className="aspect-video rounded-2xl overflow-hidden shadow-lg">
-                <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297a?q=80&w=600&auto=format&fit=crop"
-                  alt="Office environment"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
               <div className="aspect-video rounded-2xl overflow-hidden shadow-lg">
                 <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop"
