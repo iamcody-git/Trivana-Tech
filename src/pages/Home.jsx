@@ -6,7 +6,16 @@ import Footer from '../components/Footer';
 import ServiceCard from '../components/ServiceCard';
 import TestimonialCard from '../components/TestimonialCard';
 import CTASection from '../components/CTASection';
-import { services, testimonials } from '../data';
+import { services } from '../data';
+
+const reviewStorageKey = 'trivana-tech-customer-reviews';
+const emptyReview = {
+  name: '',
+  designation: '',
+  company: '',
+  rating: '5',
+  review: '',
+};
 
 const whyChoose = [
   {
@@ -66,12 +75,61 @@ const howWeWork = [
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [customerReviews, setCustomerReviews] = useState([]);
+  const [reviewForm, setReviewForm] = useState(emptyReview);
+  const [reviewStatus, setReviewStatus] = useState('');
+  const [isReviewFormOpen, setIsReviewFormOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    try {
+      const savedReviews = window.localStorage.getItem(reviewStorageKey);
+      if (savedReviews) {
+        const parsedReviews = JSON.parse(savedReviews);
+        if (!Array.isArray(parsedReviews)) {
+          throw new Error('Saved reviews must be an array.');
+        }
+        setCustomerReviews(parsedReviews);
+      }
+    } catch (error) {
+      console.error('Unable to load customer reviews from this browser.', error);
+      setReviewStatus('Saved reviews could not be loaded from this browser.');
+    }
+  }, []);
+
+  const handleReviewChange = (event) => {
+    const { name, value } = event.target;
+    setReviewForm((previous) => ({ ...previous, [name]: value }));
+  };
+
+  const handleReviewSubmit = (event) => {
+    event.preventDefault();
+    const newReview = {
+      ...reviewForm,
+      name: reviewForm.name.trim(),
+      designation: reviewForm.designation.trim(),
+      company: reviewForm.company.trim(),
+      rating: Number(reviewForm.rating),
+      review: reviewForm.review.trim(),
+      id: Date.now(),
+    };
+    const updatedReviews = [newReview, ...customerReviews];
+
+    try {
+      window.localStorage.setItem(reviewStorageKey, JSON.stringify(updatedReviews));
+      setCustomerReviews(updatedReviews);
+      setReviewForm(emptyReview);
+      setReviewStatus('Thank you! Your review has been added.');
+    } catch (error) {
+      console.error('Unable to save customer review in this browser.', error);
+      setReviewStatus('Your review could not be saved. Check your browser storage and try again.');
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col text-navy">
@@ -97,9 +155,9 @@ export default function Home() {
                   <Link to="/services" className="btn-primary">
                     Explore Our Services
                   </Link>
-                  <button className="btn-outline flex items-center justify-center gap-2">
+                  <Link to="/contact" className="btn-outline flex items-center justify-center gap-2">
                     <Play size={20} /> Contact Us
-                  </button>
+                  </Link>
                 </div>
               </div>
               <div className="relative">
@@ -198,18 +256,121 @@ export default function Home() {
             <div className="text-center mb-16">
               <h2 className="section-title">Customer Testimonials</h2>
               <p className="section-subtitle">
-                What our clients say about working with Trivana Tech.
-                <span className="block mt-2 text-sm text-gray-500 font-medium">
-                  Placeholder testimonials until real customer reviews are provided.
-                </span>
+                Share your experience working with Trivana Tech.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {testimonials.map((t) => (
-                <TestimonialCard key={t.id} {...t} />
-              ))}
+            <div className="text-center mb-8">
+              <button
+                type="button"
+                className="btn-primary"
+                aria-expanded={isReviewFormOpen}
+                aria-controls="review-submission-form"
+                onClick={() => setIsReviewFormOpen((isOpen) => !isOpen)}
+              >
+                {isReviewFormOpen ? 'Cancel Review' : 'Give a Review'}
+              </button>
             </div>
-          </div>
+            <form
+              id="review-submission-form"
+              hidden={!isReviewFormOpen}
+              onSubmit={handleReviewSubmit}
+              className="card max-w-2xl mx-auto p-6 lg:p-8 mb-12 space-y-5"
+            >
+              <h3 className="text-2xl font-bold text-navy">Leave a Review</h3>
+              <p className="text-sm text-gray-500">
+                Reviews are saved in this browser and shown here immediately. They are not shared with other devices.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="review-name" className="block text-sm font-medium text-navy mb-1.5">
+                    Your Name
+                  </label>
+                  <input
+                    id="review-name"
+                    name="name"
+                    value={reviewForm.name}
+                    onChange={handleReviewChange}
+                    required
+                    maxLength={80}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="review-rating" className="block text-sm font-medium text-navy mb-1.5">
+                    Rating
+                  </label>
+                  <select
+                    id="review-rating"
+                    name="rating"
+                    value={reviewForm.rating}
+                    onChange={handleReviewChange}
+                    required
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none"
+                  >
+                    {[5, 4, 3, 2, 1].map((rating) => (
+                      <option key={rating} value={rating}>{rating} / 5</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="review-designation" className="block text-sm font-medium text-navy mb-1.5">
+                    Job Title (optional)
+                  </label>
+                  <input
+                    id="review-designation"
+                    name="designation"
+                    value={reviewForm.designation}
+                    onChange={handleReviewChange}
+                    maxLength={80}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="review-company" className="block text-sm font-medium text-navy mb-1.5">
+                    Company (optional)
+                  </label>
+                  <input
+                    id="review-company"
+                    name="company"
+                    value={reviewForm.company}
+                    onChange={handleReviewChange}
+                    maxLength={80}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="review-text" className="block text-sm font-medium text-navy mb-1.5">
+                  Your Review
+                </label>
+                <textarea
+                  id="review-text"
+                  name="review"
+                  value={reviewForm.review}
+                  onChange={handleReviewChange}
+                  required
+                  maxLength={1000}
+                  rows={4}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky focus:outline-none"
+                />
+              </div>
+              <button type="submit" className="btn-primary">
+                Submit Review
+              </button>
+              {reviewStatus && (
+                <p role="status" className="text-sm text-gray-600">{reviewStatus}</p>
+              )}
+            </form>
+            {customerReviews.length > 0 ? (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {customerReviews.map((review) => (
+                  <TestimonialCard key={review.id} {...review} />
+                ))}
+              </div>
+            ) : (
+              <p className="text-center text-gray-600">No customer reviews yet. Be the first to share your experience.</p>
+            )}
+            </div>
         </section>
 
         {/* Final CTA */}

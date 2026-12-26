@@ -1,3 +1,6 @@
+import webDevelopmentImage from '../assets/web dev.jpg';
+import networkSolutionsImage from '../assets/network soln.jpg';
+
 export const services = [
   {
     id: 'it-support',
@@ -17,7 +20,7 @@ export const services = [
   {
     id: 'website-development',
     title: 'Website Design and Development',
-    image: 'src\assets\web dev.jpg',
+    image: webDevelopmentImage,
     description:
       'Modern, responsive websites tailored to your business needs. We build custom websites, e-commerce platforms, and provide ongoing maintenance and performance optimization.',
     features: [
@@ -32,7 +35,7 @@ export const services = [
   {
     id: 'network-solutions',
     title: 'Network Solutions and Support',
-    image: 'https://images.unsplash.com/photo-1544197150-998d312812d4?q=80&w=1000&auto=format&fit=crop',
+    image: networkSolutionsImage,
     description:
       'Complete network setup, management, and support services. We handle LAN/WAN solutions, router and switch configuration, network troubleshooting, and security.',
     features: [

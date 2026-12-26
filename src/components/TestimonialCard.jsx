@@ -12,15 +12,19 @@ export default function TestimonialCard({ name, designation, company, rating, re
   return (
     <article className="card p-6">
       <div className="flex items-center gap-4 mb-6">
-        <img
-          src={image}
-          alt={name}
-          className="w-12 h-12 rounded-full object-cover"
-          loading="lazy"
-        />
+        {image && (
+          <img
+            src={image}
+            alt={name}
+            className="w-12 h-12 rounded-full object-cover"
+            loading="lazy"
+          />
+        )}
         <div>
           <h4 className="font-bold text-navy text-sm">{name}</h4>
-          <p className="text-gray-500 text-xs">{designation}, {company}</p>
+          {(designation || company) && (
+            <p className="text-gray-500 text-xs">{[designation, company].filter(Boolean).join(', ')}</p>
+          )}
         </div>
       </div>
       <p className="text-gray-600 text-sm leading-relaxed mb-6 italic">

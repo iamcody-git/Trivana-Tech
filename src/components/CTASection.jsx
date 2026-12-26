@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Rocket } from 'lucide-react';
+import cubesImage from '../assets/cubes.jpg';
 
 export default function CTASection({ title, description, buttonText, buttonHref }) {
   return (
     <section className="bg-navy py-16 lg:py-24 overflow-hidden relative">
       <div className="absolute inset-0 opacity-10" aria-hidden="true">
-        <div className="w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
+        <img src={cubesImage} alt="" className="w-full h-full object-cover" />
       </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid md:grid-cols-2 gap-12 items-center">
