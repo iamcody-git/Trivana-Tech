@@ -46,6 +46,7 @@ export default function Contact() {
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null); // 'idle' | 'submitting' | 'success' | 'error'
+  const [submissionError, setSubmissionError] = useState('');
 
   const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const validatePhone = (phone) => /^\+?[\d\s\-\(\)]{10,}$/.test(phone);
@@ -76,12 +77,45 @@ export default function Contact() {
     if (!validate()) return;
 
     setStatus('submitting');
+    setSubmissionError('');
     try {
-      // Simulate API submission
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const response = await fetch('https://formsubmit.co/ajax/prashantadk.work@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: serviceOptions.find((option) => option.value === formData.service)?.label,
+          message: formData.message,
+          _subject: `New contact enquiry from ${formData.name}`,
+        }),
+      });
+      const responseText = await response.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        result = null;
+      }
+
+      if (!response.ok || !result || (result.success !== true && result.success !== 'true')) {
+        throw new Error(
+          result?.message || `The email service could not process the request (HTTP ${response.status}).`,
+        );
+      }
+
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', service: '', message: '' });
-    } catch {
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error
+          ? error.message
+          : 'Could not connect to the email service. Please try again.',
+      );
       setStatus('error');
     }
   };
@@ -167,7 +201,8 @@ export default function Contact() {
                 <div className="bg-red-50 border border-red-100 rounded-xl p-6 mb-6">
                   <h3 className="font-bold text-red-800 mb-2">Submission failed</h3>
                   <p className="text-red-700 text-sm">
-                    Something went wrong. Please try again or contact us directly.
+                    {submissionError || 'The email service did not confirm receipt. Please try again.'}
+                    {' '}If this is the first submission, check the recipient inbox (and spam folder) for a FormSubmit activation email.
                   </p>
                 </div>
               )}
