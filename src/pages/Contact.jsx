@@ -79,7 +79,7 @@ export default function Contact() {
     setStatus('submitting');
     setSubmissionError('');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/prashantadk.work@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/info@trivanatech.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
