@@ -50,12 +50,6 @@ export default function Header() {
                 {link.name}
               </Link>
             ))}
-            <Link
-              to="/contact"
-              className="btn-primary text-sm px-5 py-2.5"
-            >
-              Get a Quote
-            </Link>
           </div>
 
           <button
